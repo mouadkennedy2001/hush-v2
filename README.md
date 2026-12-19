@@ -34,7 +34,7 @@ The UI follows `DESIGN.md` (Intercom design from getdesign.md) via `design-token
 ```bash
 cargo install worker-build --locked
 rustup target add wasm32-unknown-unknown
-npm install --save-dev wrangler
+npm install
 npx wrangler login
 npx wrangler d1 create hush-v2-db
 # copy the returned database_id into wrangler.toml
@@ -71,5 +71,7 @@ Cloudflare's free Workers plan and D1 free tier are enough for a small app. Set 
 | GET | `/api/conversations` | List conversations |
 | POST | `/api/messages` | Send ciphertext |
 | GET | `/api/messages?conversation_id=…&after=…` | Read ciphertext |
+
+Live app: https://hush-v2.mouad-kennedy-2001.workers.dev
 
 Repository: https://github.com/mouadkennedy2001/hush-v2

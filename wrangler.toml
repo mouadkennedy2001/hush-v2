@@ -8,7 +8,7 @@ command = "cargo install worker-build --locked && worker-build --release"
 [[d1_databases]]
 binding = "DB"
 database_name = "hush-v2-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "caf5eca5-c959-4556-a446-8da162e1b62b"
 
 [vars]
 APP_NAME = "hush-v2"
