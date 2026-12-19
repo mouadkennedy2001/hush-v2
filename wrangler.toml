@@ -1,0 +1,14 @@
+name = "hush-v2"
+main = "build/worker/shim.mjs"
+compatibility_date = "2026-12-19"
+
+[build]
+command = "cargo install worker-build --locked && worker-build --release"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hush-v2-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+APP_NAME = "hush-v2"

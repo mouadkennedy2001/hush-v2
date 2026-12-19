@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1ec">
+  <title>hush-v2 — private by design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">hush<span class="brand-mark">v2</span></a>
+      <span class="nav-note">End-to-end encrypted. Email, not phone.</span>
+      <button type="button" id="sign-out" class="btn btn-tertiary" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="landing" class="landing">
+      <div class="landing-copy">
+        <p class="eyebrow">Private conversations for people you know</p>
+        <h1>Say more.<br>Keep it yours.</h1>
+        <p class="lead">hush-v2 is a small chat app with accounts by email. Messages are encrypted on your device before they reach the server — the server stores only ciphertext.</p>
+        <div class="features">
+          <article class="feature-card">
+            <h2>Email accounts</h2>
+            <p>Sign up with an email and a strong password. No phone number required.</p>
+          </article>
+          <article class="feature-card">
+            <h2>End-to-end encryption</h2>
+            <p>Your private key never leaves this browser unencrypted. The server cannot read your messages.</p>
+          </article>
+          <article class="feature-card">
+            <h2>Quiet by default</h2>
+            <p>No ads, no tracking, no public profiles. Just the people you choose.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="auth-card card" id="auth-card">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab is-selected" id="tab-login" role="tab" aria-selected="true">Sign in</button>
+          <button type="button" class="tab" id="tab-register" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <form id="login-form" class="auth-form">
+          <label for="login-email">Email</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" required maxlength="254">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="12">
+          <button class="btn btn-primary" type="submit">Sign in</button>
+        </form>
+        <form id="register-form" class="auth-form" hidden>
+          <label for="register-name">Display name</label>
+          <input id="register-name" name="display_name" type="text" autocomplete="nickname" required maxlength="80">
+          <label for="register-email">Email</label>
+          <input id="register-email" name="email" type="email" autocomplete="email" required maxlength="254">
+          <label for="register-password">Password</label>
+          <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="12">
+          <p class="hint">At least 12 characters. Your password also locks your encryption key on this device.</p>
+          <button class="btn btn-primary" type="submit">Create account</button>
+        </form>
+        <p class="auth-note">Passwordless magic links are available once an email provider is configured.</p>
+        <p class="status" id="auth-status" role="status"></p>
+      </div>
+    </section>
+
+    <section id="unlock" class="center-panel" hidden>
+      <div class="card unlock-card">
+        <p class="eyebrow">Unlock this device</p>
+        <h2>Enter your password</h2>
+        <p class="muted">Your encryption key is wrapped with your password. It is never sent to the server in usable form.</p>
+        <form id="unlock-form" class="auth-form">
+          <label for="unlock-password">Password</label>
+          <input id="unlock-password" type="password" autocomplete="current-password" required minlength="12">
+          <button class="btn btn-primary" type="submit">Unlock</button>
+        </form>
+        <p class="status" id="unlock-status" role="status"></p>
+      </div>
+    </section>
+
+    <section id="app" class="app-shell" hidden>
+      <aside class="sidebar card">
+        <div class="sidebar-head">
+          <div>
+            <p class="eyebrow">Your account</p>
+            <strong id="my-email"></strong>
+          </div>
+          <span class="shield" title="End-to-end encrypted">E2EE</span>
+        </div>
+        <form id="start-chat" class="start-chat">
+          <label for="peer-email">Start a chat by email</label>
+          <div class="row">
+            <input id="peer-email" type="email" required placeholder="friend@example.com">
+            <button class="btn btn-primary" type="submit">Start</button>
+          </div>
+        </form>
+        <p class="eyebrow conversations-label">Conversations</p>
+        <ul id="conversation-list" class="conversation-list"></ul>
+        <p class="status" id="sidebar-status" role="status"></p>
+      </aside>
+
+      <div class="chat card">
+        <div class="chat-head">
+          <h2 id="chat-title">Select a conversation</h2>
+          <span class="muted" id="chat-subtitle">Messages here are readable only by you and the other person.</span>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <form id="message-form" class="composer">
+          <label class="sr-only" for="message-input">Message</label>
+          <textarea id="message-input" rows="2" maxlength="4000" placeholder="Write a message…" required></textarea>
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+        <p class="status" id="chat-status" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>hush-v2</span>
+    <span>Ciphertext only. Your keys stay with you.</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "mcp": {
+    "servers": {
+      "getdesign": {
+        "type": "remote",
+        "url": "https://getdesign.md/api/mcp"
+      }
+    }
+  }
+}

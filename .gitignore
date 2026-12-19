@@ -1,0 +1,7 @@
+/target/
+/build/
+/node_modules/
+.wrangler/
+*.wasm
+.env
+.dev.vars
