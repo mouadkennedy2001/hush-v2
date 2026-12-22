@@ -119,3 +119,8 @@ pub struct SignalBody {
     pub kind: String,
     pub data: serde_json::Value,
 }
+
+#[derive(Deserialize)]
+pub struct WrappedKeyBody {
+    pub wrapped_private_key: String,
+}

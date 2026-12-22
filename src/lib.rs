@@ -271,6 +271,27 @@ async fn me(req: Request, ctx: RouteContext<()>) -> Result<Response> {
     }
 }
 
+async fn update_wrapped_key(mut req: Request, ctx: RouteContext<()>) -> Result<Response> {
+    if let Some(resp) = require_origin(&req)? { return Ok(resp); }
+    let user = match current_user(&req, &ctx).await? {
+        Some(u) => u,
+        None => return Ok(api_error("Not signed in", 401)),
+    };
+    let body: WrappedKeyBody = match json_body(&mut req).await {
+        Ok(b) => b,
+        Err(resp) => return Ok(resp),
+    };
+    if !valid_wrapped_bundle(&body.wrapped_private_key) {
+        return Ok(api_error("Invalid encryption key material", 400));
+    }
+    let d1 = db(&ctx)?;
+    d1.prepare("UPDATE users SET wrapped_private_key = ?1 WHERE id = ?2")
+        .bind(&[js(&body.wrapped_private_key), JsValue::from_f64(user.id)])?
+        .run()
+        .await?;
+    json_response(&json!({"ok": true}))
+}
+
 /// Send a JSON POST via the Worker runtime (Resend / Supabase admin).
 fn origin_of(url: &worker::Url) -> String {
     let scheme = url.scheme();
@@ -996,6 +1017,7 @@ async fn main(req: Request, env: Env, _ctx: Context) -> Result<Response> {
         .post_async("/api/auth/login", login)
         .post_async("/api/auth/logout", logout)
         .get_async("/api/auth/me", me)
+        .post_async("/api/auth/wrapped-key", update_wrapped_key)
         .post_async("/api/auth/magic/request", magic_request)
         .get_async("/api/auth/magic/verify", magic_verify)
         .get_async("/api/users/find", find_user)

@@ -17,8 +17,11 @@
     <div class="nav-inner">
       <a class="brand" href="/"><span data-i18n="brand.name">VEIL</span></a>
       <span class="nav-note" data-i18n="brand.note">End-to-end encrypted. Email, not phone.</span>
-      <button type="button" id="language-toggle" class="btn btn-tertiary" aria-label="Language">English</button>
-      <button type="button" id="sign-out" class="btn btn-tertiary" hidden data-i18n="nav.signOut">Sign out</button>
+      <div class="nav-actions">
+        <button type="button" id="install-app" class="btn btn-secondary btn-sm" hidden data-i18n="nav.install">Install app</button>
+        <button type="button" id="language-toggle" class="btn btn-tertiary" aria-label="Language">English</button>
+        <button type="button" id="sign-out" class="btn btn-tertiary" hidden data-i18n="nav.signOut">Sign out</button>
+      </div>
     </div>
   </header>
 
@@ -86,6 +89,13 @@
           <input id="unlock-vault" type="password" autocomplete="off" required minlength="12">
           <button class="btn btn-primary" type="submit" data-i18n="unlock.action">Unlock</button>
         </form>
+        <div class="recovery-panel">
+          <p class="muted" data-i18n="recovery.unlockHint">Lost your vault passphrase? Restore with a recovery key backup.</p>
+          <div class="recovery-actions">
+            <button type="button" id="import-recovery-btn" class="btn btn-secondary btn-sm" data-i18n="recovery.import">Import recovery key</button>
+            <input id="import-recovery-input" type="file" accept=".json,.txt,application/json" hidden>
+          </div>
+        </div>
         <p class="status" id="unlock-status" role="status" aria-live="polite"></p>
       </div>
     </section>
@@ -117,6 +127,15 @@
         <ul id="conversation-list" class="conversation-list" aria-label="Conversations"></ul>
         <p class="eyebrow conversations-label" data-i18n="sidebar.groups">Groups</p>
         <ul id="group-list" class="conversation-list" aria-label="Groups"></ul>
+        <div class="recovery-panel">
+          <p class="eyebrow" data-i18n="recovery.title">Recovery</p>
+          <p class="muted" data-i18n="recovery.body">Save a recovery key so you can unlock your vault on a new device.</p>
+          <div class="recovery-actions">
+            <button type="button" id="export-recovery-btn" class="btn btn-secondary btn-sm" data-i18n="recovery.export">Export recovery key</button>
+            <button type="button" id="copy-recovery-btn" class="btn btn-tertiary btn-sm" data-i18n="recovery.copy">Copy</button>
+          </div>
+          <div id="recovery-code" class="recovery-code" hidden></div>
+        </div>
         <p class="status" id="sidebar-status" role="status" aria-live="polite"></p>
       </aside>
 

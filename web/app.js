@@ -29,6 +29,8 @@ const state = {
   emoji: [],
   pending: [],
   call: null,
+  deferredInstall: null,
+  recoveryCode: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -283,6 +285,85 @@ function resetConversationView() {
   $("chat-title").removeAttribute("data-conversation-id");
   $("chat-title").removeAttribute("data-group-id");
   setStatus("chat-status", "");
+}
+
+/* ------------------------------------------------------------- recovery */
+
+function downloadJson(name, obj) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function createRecoveryBackup(privateKey, email) {
+  const recoveryCode = b64url(crypto.getRandomValues(new Uint8Array(32)));
+  const wrapped = await wrapPrivateKey(privateKey, recoveryCode);
+  const backup = {
+    type: "veil-recovery",
+    v: 1,
+    email,
+    public_key: state.me?.public_key || null,
+    wrapped_private_key: wrapped,
+    created_at: new Date().toISOString(),
+  };
+  return { recoveryCode, backup };
+}
+
+function showRecoveryCode(code) {
+  state.recoveryCode = code;
+  const el = $("recovery-code");
+  if (!el) return;
+  el.hidden = !code;
+  el.textContent = code || "";
+}
+
+async function exportRecoveryBackup() {
+  if (!state.privateKey || !state.me) {
+    setStatus("sidebar-status", t("recovery.unlockFirst"), "error");
+    return;
+  }
+  const { recoveryCode, backup } = await createRecoveryBackup(state.privateKey, state.me.email);
+  showRecoveryCode(recoveryCode);
+  downloadJson(`veil-recovery-${state.me.email}.json`, backup);
+  setStatus("sidebar-status", t("recovery.exported"));
+}
+
+async function copyRecoveryCode() {
+  const code = state.recoveryCode || $("recovery-code")?.textContent?.trim();
+  if (!code) { setStatus("sidebar-status", t("recovery.none"), "error"); return; }
+  try {
+    await navigator.clipboard.writeText(code);
+    setStatus("sidebar-status", t("recovery.copied"));
+  } catch (_) {
+    setStatus("sidebar-status", t("recovery.copyFailed"), "error");
+  }
+}
+
+async function importRecoveryBackup(file) {
+  const text = await file.text();
+  let backup;
+  try { backup = JSON.parse(text); } catch (_) { throw new Error(t("recovery.invalid")); }
+  if (!backup || backup.type !== "veil-recovery" || !backup.wrapped_private_key) {
+    throw new Error(t("recovery.invalid"));
+  }
+  const code = prompt(t("recovery.enterCode"));
+  if (!code) return;
+  const privateKey = await unwrapPrivateKey(backup.wrapped_private_key, code.trim());
+  const newPass = prompt(t("recovery.newVault"));
+  if (!newPass || newPass.length < 12) throw new Error(t("auth.passwordHint"));
+  const wrapped = await wrapPrivateKey(privateKey, newPass);
+  await api("/api/auth/wrapped-key", { method: "POST", body: { wrapped_private_key: wrapped } });
+  state.privateKey = privateKey;
+  setStatus("unlock-status", t("recovery.restored"));
+  showApp();
+  await loadConversations();
+  await loadGroups();
+  await flushPending();
+  startPolling();
 }
 
 /* --------------------------------------------------------------- auth UI */
@@ -954,6 +1035,14 @@ async function boot() {
   $("language-toggle").addEventListener("click", () => setLanguage(state.lang === "en" ? "ar" : "en"));
   $("magic-link-btn").addEventListener("click", requestMagicLink);
   $("member-add").addEventListener("click", addGroupMember);
+  $("export-recovery-btn").addEventListener("click", () => exportRecoveryBackup().catch((e) => setStatus("sidebar-status", e.message, "error")));
+  $("copy-recovery-btn").addEventListener("click", copyRecoveryCode);
+  $("import-recovery-btn").addEventListener("click", () => $("import-recovery-input").click());
+  $("import-recovery-input").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (file) importRecoveryBackup(file).catch((err) => setStatus("unlock-status", err.message, "error"));
+    e.target.value = "";
+  });
 
   $("emoji-btn").addEventListener("click", () => {
     const panel = $("emoji-panel");
@@ -988,6 +1077,20 @@ async function boot() {
 
   window.addEventListener("online", () => flushPending());
   window.addEventListener("offline", () => setStatus("chat-status", t("status.offline")));
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    state.deferredInstall = e;
+    $("install-app").hidden = false;
+  });
+  $("install-app").addEventListener("click", async () => {
+    if (!state.deferredInstall) return;
+    state.deferredInstall.prompt();
+    try { await state.deferredInstall.userChoice; } catch (_) { /* ignore */ }
+    state.deferredInstall = null;
+    $("install-app").hidden = true;
+  });
+  window.addEventListener("appinstalled", () => { $("install-app").hidden = true; state.deferredInstall = null; });
 
   try {
     state.config = await api("/api/config");
