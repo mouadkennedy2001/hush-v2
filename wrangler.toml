@@ -1,4 +1,4 @@
-name = "hush-v2"
+name = "veil"
 main = "build/worker/shim.mjs"
 compatibility_date = "2026-12-19"
 
@@ -11,4 +11,6 @@ database_name = "hush-v2-db"
 database_id = "caf5eca5-c959-4556-a446-8da162e1b62b"
 
 [vars]
-APP_NAME = "hush-v2"
+APP_NAME = "VEIL"
+SUPABASE_URL = "https://dhueicbcqwfgmddiclhq.supabase.co"
+SUPABASE_ANON_KEY = "sb_publishable_x881LdEIBqA-SjTW5TddWQ_ILCtzimK"

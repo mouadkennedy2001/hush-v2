@@ -1,8 +1,8 @@
 {
-  "name": "hush-v2",
+  "name": "veil",
   "version": "0.1.0",
   "private": true,
-  "description": "End-to-end encrypted email-based chat on Cloudflare Workers",
+  "description": "VEIL — end-to-end encrypted email-based chat on Cloudflare Workers",
   "devDependencies": {
     "wrangler": "^4.176.0"
   }

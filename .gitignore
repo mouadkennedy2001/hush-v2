@@ -1,7 +1,10 @@
-/target/
-/build/
-/node_modules/
+node_modules/
+target/
+build/
 .wrangler/
-*.wasm
-.env
-.dev.vars
+.DS_Store
+*.log
+getdesign-*.zip
+veil-logo.png
+src-tauri/target/
+src-tauri/gen/

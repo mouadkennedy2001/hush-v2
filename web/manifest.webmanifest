@@ -1,0 +1,12 @@
+{
+  "name": "VEIL",
+  "short_name": "VEIL",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f1ec",
+  "theme_color": "#f5f1ec",
+  "description": "End-to-end encrypted chat. Your keys stay with you.",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -257,21 +257,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "hush-v2"
-version = "0.1.0"
-dependencies = [
- "argon2",
- "base64",
- "getrandom",
- "hex",
- "serde",
- "serde_json",
- "sha2",
- "wasm-bindgen",
- "worker",
-]
-
-[[package]]
 name = "icu_collections"
 version = "2.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -731,6 +716,21 @@ name = "utf_types"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a3b425286980a367278453f3b6d28cdcb134b574e5a35824a6ff5eebad50bb6"
+
+[[package]]
+name = "veil"
+version = "0.1.0"
+dependencies = [
+ "argon2",
+ "base64",
+ "getrandom",
+ "hex",
+ "serde",
+ "serde_json",
+ "sha2",
+ "wasm-bindgen",
+ "worker",
+]
 
 [[package]]
 name = "version_check"

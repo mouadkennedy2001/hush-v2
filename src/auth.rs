@@ -3,6 +3,8 @@ use argon2::{Algorithm, Argon2, Params, Version};
 
 use crate::util::random_bytes;
 
+pub const SESSION_COOKIE: &str = "veil_session";
+
 const MEMORY_KIB: u32 = 19_456;
 const TIME_COSTS: u32 = 2;
 const OUTPUT_LEN: usize = 32;
@@ -47,10 +49,11 @@ pub fn cookie_value(header: Option<String>, name: &str) -> Option<String> {
 
 pub fn session_cookie(token: &str, max_age: i64) -> String {
     format!(
-        "hush_session={token}; Path=/; Max-Age={max_age}; HttpOnly; Secure; SameSite=Strict; Priority=High"
+        "{name}={token}; Path=/; Max-Age={max_age}; HttpOnly; Secure; SameSite=Strict; Priority=High",
+        name = SESSION_COOKIE,
     )
 }
 
 pub fn clear_cookie() -> String {
-    "hush_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict".to_string()
+    format!("{name}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict", name = SESSION_COOKIE)
 }

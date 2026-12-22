@@ -1,86 +1,92 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f1ec">
-  <title>hush-v2 — private by design</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <meta name="description" content="End-to-end encrypted chat. Your keys stay with you.">
+  <title data-i18n="meta.title">VEIL — private by design</title>
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/tokens.css">
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/app.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content" data-i18n="nav.skip">Skip to content</a>
   <header class="top-nav">
     <div class="nav-inner">
-      <a class="brand" href="/">hush<span class="brand-mark">v2</span></a>
-      <span class="nav-note">End-to-end encrypted. Email, not phone.</span>
-      <button type="button" id="sign-out" class="btn btn-tertiary" hidden>Sign out</button>
+      <a class="brand" href="/"><span data-i18n="brand.name">VEIL</span></a>
+      <span class="nav-note" data-i18n="brand.note">End-to-end encrypted. Email, not phone.</span>
+      <button type="button" id="language-toggle" class="btn btn-tertiary" aria-label="Language">English</button>
+      <button type="button" id="sign-out" class="btn btn-tertiary" hidden data-i18n="nav.signOut">Sign out</button>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section id="landing" class="landing">
       <div class="landing-copy">
-        <p class="eyebrow">Private conversations for people you know</p>
-        <h1>Say more.<br>Keep it yours.</h1>
-        <p class="lead">hush-v2 is a small chat app with accounts by email. Messages are encrypted on your device before they reach the server — the server stores only ciphertext.</p>
+        <p class="eyebrow" data-i18n="landing.eyebrow">Private conversations for people you know</p>
+        <h1><span data-i18n="landing.titleLine1">Say more.</span><br><span data-i18n="landing.titleLine2">Keep it yours.</span></h1>
+        <p class="lead" data-i18n="landing.lead">VEIL is a small chat app with accounts by email. Messages are encrypted on your device before they reach the server — the server stores only ciphertext.</p>
         <div class="features">
           <article class="feature-card">
-            <h2>Email accounts</h2>
-            <p>Sign up with an email and a strong password. No phone number required.</p>
+            <h2 data-i18n="landing.feature1Title">Email accounts</h2>
+            <p data-i18n="landing.feature1Body">Sign in with an email and a password, or a passwordless magic link. No phone number required.</p>
           </article>
           <article class="feature-card">
-            <h2>End-to-end encryption</h2>
-            <p>Your private key never leaves this browser unencrypted. The server cannot read your messages.</p>
+            <h2 data-i18n="landing.feature2Title">End-to-end encryption</h2>
+            <p data-i18n="landing.feature2Body">Your vault passphrase never leaves this device. The server cannot read your messages.</p>
           </article>
           <article class="feature-card">
-            <h2>Quiet by default</h2>
-            <p>No ads, no tracking, no public profiles. Just the people you choose.</p>
+            <h2 data-i18n="landing.feature3Title">Quiet by default</h2>
+            <p data-i18n="landing.feature3Body">No ads, no tracking, no public profiles. Just the people you choose.</p>
           </article>
         </div>
       </div>
 
       <div class="auth-card card" id="auth-card">
-        <div class="tabs" role="tablist">
-          <button type="button" class="tab is-selected" id="tab-login" role="tab" aria-selected="true">Sign in</button>
-          <button type="button" class="tab" id="tab-register" role="tab" aria-selected="false">Create account</button>
+        <div class="tabs" role="tablist" aria-label="Authentication">
+          <button type="button" class="tab is-selected" id="tab-login" role="tab" aria-selected="true" aria-controls="login-form" data-i18n="auth.signInTab">Sign in</button>
+          <button type="button" class="tab" id="tab-register" role="tab" aria-selected="false" aria-controls="register-form" data-i18n="auth.createTab">Create account</button>
         </div>
-        <form id="login-form" class="auth-form">
-          <label for="login-email">Email</label>
+        <form id="login-form" class="auth-form" role="tabpanel" aria-labelledby="tab-login">
+          <label for="login-email" data-i18n="auth.email">Email</label>
           <input id="login-email" name="email" type="email" autocomplete="email" required maxlength="254">
-          <label for="login-password">Password</label>
-          <input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="12">
-          <button class="btn btn-primary" type="submit">Sign in</button>
+          <label for="login-password" data-i18n="auth.password">Account password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" minlength="12">
+          <button class="btn btn-primary" type="submit" data-i18n="auth.signIn">Sign in</button>
+          <button class="btn btn-secondary" type="button" id="magic-link-btn" data-i18n="auth.magicLink">Email me a sign-in link</button>
+          <p class="hint" data-i18n="auth.magicHint">Passwordless sign-in via a magic link.</p>
         </form>
-        <form id="register-form" class="auth-form" hidden>
-          <label for="register-name">Display name</label>
+        <form id="register-form" class="auth-form" role="tabpanel" aria-labelledby="tab-register" hidden>
+          <label for="register-name" data-i18n="auth.displayName">Display name</label>
           <input id="register-name" name="display_name" type="text" autocomplete="nickname" required maxlength="80">
-          <label for="register-email">Email</label>
+          <label for="register-email" data-i18n="auth.email">Email</label>
           <input id="register-email" name="email" type="email" autocomplete="email" required maxlength="254">
-          <label for="register-password">Password</label>
+          <label for="register-password" data-i18n="auth.password">Account password</label>
           <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="12">
-          <p class="hint">At least 12 characters. Your password also locks your encryption key on this device.</p>
-          <button class="btn btn-primary" type="submit">Create account</button>
+          <p class="hint" data-i18n="auth.passwordHint">At least 12 characters. This logs you in but never unlocks your encryption key.</p>
+          <label for="register-vault" data-i18n="auth.vault">Vault passphrase</label>
+          <input id="register-vault" name="vault" type="password" autocomplete="off" required minlength="12">
+          <p class="hint" data-i18n="auth.vaultHint">A separate phrase that locks your encryption key. It is never sent to the server. You cannot recover it — keep it safe.</p>
+          <button class="btn btn-primary" type="submit" data-i18n="auth.create">Create account</button>
         </form>
-        <p class="auth-note">Passwordless magic links are available once an email provider is configured.</p>
-        <p class="status" id="auth-status" role="status"></p>
+        <p class="auth-note" data-i18n="auth.note">Passwordless magic links are available once an email provider is configured.</p>
+        <p class="status" id="auth-status" role="status" aria-live="polite"></p>
       </div>
     </section>
 
     <section id="unlock" class="center-panel" hidden>
       <div class="card unlock-card">
-        <p class="eyebrow">Unlock this device</p>
-        <h2>Enter your password</h2>
-        <p class="muted">Your encryption key is wrapped with your password. It is never sent to the server in usable form.</p>
+        <p class="eyebrow" data-i18n="unlock.eyebrow">Unlock this device</p>
+        <h2 data-i18n="unlock.title">Enter your vault passphrase</h2>
+        <p class="muted" data-i18n="unlock.body">Your encryption key is wrapped with a passphrase that never leaves this device.</p>
         <form id="unlock-form" class="auth-form">
-          <label for="unlock-password">Password</label>
-          <input id="unlock-password" type="password" autocomplete="current-password" required minlength="12">
-          <button class="btn btn-primary" type="submit">Unlock</button>
+          <label for="unlock-vault" data-i18n="auth.vault">Vault passphrase</label>
+          <input id="unlock-vault" type="password" autocomplete="off" required minlength="12">
+          <button class="btn btn-primary" type="submit" data-i18n="unlock.action">Unlock</button>
         </form>
-        <p class="status" id="unlock-status" role="status"></p>
+        <p class="status" id="unlock-status" role="status" aria-live="polite"></p>
       </div>
     </section>
 
@@ -88,42 +94,85 @@
       <aside class="sidebar card">
         <div class="sidebar-head">
           <div>
-            <p class="eyebrow">Your account</p>
+            <p class="eyebrow" data-i18n="sidebar.account">Your account</p>
             <strong id="my-email"></strong>
           </div>
-          <span class="shield" title="End-to-end encrypted">E2EE</span>
+          <span class="shield" title="End-to-end encrypted" data-i18n="sidebar.e2ee">E2EE</span>
         </div>
         <form id="start-chat" class="start-chat">
-          <label for="peer-email">Start a chat by email</label>
+          <label for="peer-email" data-i18n="sidebar.startLabel">Start a chat by email</label>
           <div class="row">
-            <input id="peer-email" type="email" required placeholder="friend@example.com">
-            <button class="btn btn-primary" type="submit">Start</button>
+            <input id="peer-email" type="email" required placeholder="friend@example.com" data-i18n-placeholder="sidebar.startPlaceholder">
+            <button class="btn btn-primary" type="submit" data-i18n="sidebar.start">Start</button>
           </div>
         </form>
-        <p class="eyebrow conversations-label">Conversations</p>
-        <ul id="conversation-list" class="conversation-list"></ul>
-        <p class="status" id="sidebar-status" role="status"></p>
+        <form id="start-group" class="start-chat">
+          <label for="group-name" data-i18n="sidebar.newGroup">New group</label>
+          <div class="row">
+            <input id="group-name" type="text" required maxlength="80" placeholder="Group name" data-i18n-placeholder="sidebar.groupNamePlaceholder">
+            <button class="btn btn-secondary" type="submit" data-i18n="sidebar.newGroup">New group</button>
+          </div>
+        </form>
+        <p class="eyebrow conversations-label" data-i18n="sidebar.conversations">Conversations</p>
+        <ul id="conversation-list" class="conversation-list" aria-label="Conversations"></ul>
+        <p class="eyebrow conversations-label" data-i18n="sidebar.groups">Groups</p>
+        <ul id="group-list" class="conversation-list" aria-label="Groups"></ul>
+        <p class="status" id="sidebar-status" role="status" aria-live="polite"></p>
       </aside>
 
       <div class="chat card">
         <div class="chat-head">
-          <h2 id="chat-title">Select a conversation</h2>
-          <span class="muted" id="chat-subtitle">Messages here are readable only by you and the other person.</span>
+          <h2 id="chat-title" data-i18n="chat.select">Select a conversation</h2>
+          <span class="muted" id="chat-subtitle" data-i18n="chat.subtitle">Only you and the other person can read these messages.</span>
+          <div id="member-tools" class="member-tools" hidden>
+            <input id="member-email" type="email" placeholder="friend@example.com">
+            <button type="button" id="member-add" class="btn btn-secondary btn-sm" data-i18n="group.add">Add</button>
+          </div>
         </div>
         <div id="messages" class="messages" aria-live="polite"></div>
-        <form id="message-form" class="composer">
-          <label class="sr-only" for="message-input">Message</label>
-          <textarea id="message-input" rows="2" maxlength="4000" placeholder="Write a message…" required></textarea>
-          <button class="btn btn-primary" type="submit">Send</button>
-        </form>
-        <p class="status" id="chat-status" role="status"></p>
+        <div class="composer-wrap">
+          <form id="message-form" class="composer">
+            <label class="sr-only" for="message-input">Message</label>
+            <textarea id="message-input" rows="2" maxlength="4000" placeholder="Write a message…" data-i18n-placeholder="chat.placeholder" required></textarea>
+            <div class="composer-actions">
+              <button type="button" id="emoji-btn" class="btn btn-tertiary btn-icon" aria-label="Emoji" title="Emoji">☺</button>
+              <button type="button" id="attach-btn" class="btn btn-tertiary btn-icon" aria-label="Attach" title="Attach">📎</button>
+              <input id="attach-input" type="file" hidden>
+              <button type="button" id="voice-btn" class="btn btn-tertiary btn-icon" aria-label="Voice call" title="Voice call">🎙</button>
+              <button type="button" id="camera-btn" class="btn btn-tertiary btn-icon" aria-label="Video call" title="Video call">🎥</button>
+              <button type="button" id="screen-btn" class="btn btn-tertiary btn-icon" aria-label="Share screen" title="Share screen">🖥</button>
+              <button class="btn btn-primary" type="submit" data-i18n="chat.send">Send</button>
+            </div>
+          </form>
+          <div id="emoji-panel" class="emoji-panel" hidden>
+            <input id="emoji-search" type="search" placeholder="Search emoji" data-i18n-placeholder="emoji.search">
+            <div id="emoji-grid" class="emoji-grid"></div>
+          </div>
+        </div>
+        <p class="status" id="chat-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="call-overlay" class="call-overlay" hidden>
+      <div class="card call-card">
+        <h2 data-i18n="media.title">Call</h2>
+        <div class="call-videos">
+          <video id="local-video" autoplay playsinline muted></video>
+          <video id="remote-video" autoplay playsinline></video>
+        </div>
+        <p class="status" id="call-status" role="status" aria-live="polite"></p>
+        <div class="call-controls">
+          <button type="button" id="mute-btn" class="btn btn-secondary" data-i18n="media.mute">Mute</button>
+          <button type="button" id="cam-toggle-btn" class="btn btn-secondary" data-i18n="media.cameraOff">Camera off</button>
+          <button type="button" id="hangup-btn" class="btn btn-primary" data-i18n="media.stop">End call</button>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <span>hush-v2</span>
-    <span>Ciphertext only. Your keys stay with you.</span>
+    <span data-i18n="footer.brand">VEIL</span>
+    <span data-i18n="footer.note">Ciphertext only. Your keys stay with you.</span>
   </footer>
 </body>
 </html>
