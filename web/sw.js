@@ -1,8 +1,8 @@
-const CACHE = "veil-shell-v1";
+const CACHE = "veil-shell-v4";
 const ASSETS = ["/", "/styles.css", "/tokens.css", "/app.js", "/lang/en.json", "/lang/ar.json", "/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).catch(() => {}));
   self.skipWaiting();
 });
 
@@ -17,14 +17,17 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET") return;
   if (url.pathname.startsWith("/api/")) {
-    event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
+    event.respondWith(fetch(event.request).catch(() => new Response('{"message":"offline"}', {status: 503, headers: {"Content-Type":"application/json"}})));
     return;
   }
+  // Network-first for app shell so updates show up; fall back to cache offline.
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request).then((response) => {
-      const copy = response.clone();
-      caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
+    fetch(event.request).then((response) => {
+      if (response && response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
+      }
       return response;
-    }).catch(() => caches.match("/"))),
+    }).catch(() => caches.match(event.request).then((cached) => cached || caches.match("/"))),
   );
 });

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f1ec">
-  <meta name="description" content="End-to-end encrypted chat. Your keys stay with you.">
+  <meta name="theme-color" content="#f6f8f4">
+  <meta name="description" content="End-to-end encrypted chat. Your keys stay with you." data-i18n="meta.description">
   <title data-i18n="meta.title">VEIL — private by design</title>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/tokens.css">
@@ -19,7 +19,7 @@
       <span class="nav-note" data-i18n="brand.note">End-to-end encrypted. Email, not phone.</span>
       <div class="nav-actions">
         <button type="button" id="install-app" class="btn btn-secondary btn-sm" hidden data-i18n="nav.install">Install app</button>
-        <button type="button" id="language-toggle" class="btn btn-tertiary" aria-label="Language">English</button>
+        <button type="button" id="language-toggle" class="btn btn-tertiary" aria-label="Switch to Arabic" data-i18n-aria="nav.language" data-i18n-title="nav.language" title="العربية">العربية</button>
         <button type="button" id="sign-out" class="btn btn-tertiary" hidden data-i18n="nav.signOut">Sign out</button>
       </div>
     </div>
@@ -48,7 +48,7 @@
       </div>
 
       <div class="auth-card card" id="auth-card">
-        <div class="tabs" role="tablist" aria-label="Authentication">
+        <div class="tabs" role="tablist" aria-label="Authentication" data-i18n-aria="auth.signInTab">
           <button type="button" class="tab is-selected" id="tab-login" role="tab" aria-selected="true" aria-controls="login-form" data-i18n="auth.signInTab">Sign in</button>
           <button type="button" class="tab" id="tab-register" role="tab" aria-selected="false" aria-controls="register-form" data-i18n="auth.createTab">Create account</button>
         </div>
@@ -107,7 +107,7 @@
             <p class="eyebrow" data-i18n="sidebar.account">Your account</p>
             <strong id="my-email"></strong>
           </div>
-          <span class="shield" title="End-to-end encrypted" data-i18n="sidebar.e2ee">E2EE</span>
+          <span class="shield" title="End-to-end encrypted" data-i18n="sidebar.e2ee" data-i18n-title="chat.encrypted">E2EE</span>
         </div>
         <form id="start-chat" class="start-chat">
           <label for="peer-email" data-i18n="sidebar.startLabel">Start a chat by email</label>
@@ -120,13 +120,13 @@
           <label for="group-name" data-i18n="sidebar.newGroup">New group</label>
           <div class="row">
             <input id="group-name" type="text" required maxlength="80" placeholder="Group name" data-i18n-placeholder="sidebar.groupNamePlaceholder">
-            <button class="btn btn-secondary" type="submit" data-i18n="sidebar.newGroup">New group</button>
+            <button class="btn btn-secondary" type="submit" data-i18n="sidebar.createGroup">Create group</button>
           </div>
         </form>
         <p class="eyebrow conversations-label" data-i18n="sidebar.conversations">Conversations</p>
-        <ul id="conversation-list" class="conversation-list" aria-label="Conversations"></ul>
+        <ul id="conversation-list" class="conversation-list" aria-label="Conversations" data-i18n-aria="sidebar.conversations"></ul>
         <p class="eyebrow conversations-label" data-i18n="sidebar.groups">Groups</p>
-        <ul id="group-list" class="conversation-list" aria-label="Groups"></ul>
+        <ul id="group-list" class="conversation-list" aria-label="Groups" data-i18n-aria="sidebar.groups"></ul>
         <div class="recovery-panel">
           <p class="eyebrow" data-i18n="recovery.title">Recovery</p>
           <p class="muted" data-i18n="recovery.body">Save a recovery key so you can unlock your vault on a new device.</p>
@@ -144,22 +144,22 @@
           <h2 id="chat-title" data-i18n="chat.select">Select a conversation</h2>
           <span class="muted" id="chat-subtitle" data-i18n="chat.subtitle">Only you and the other person can read these messages.</span>
           <div id="member-tools" class="member-tools" hidden>
-            <input id="member-email" type="email" placeholder="friend@example.com">
+            <input id="member-email" type="email" placeholder="friend@example.com" data-i18n-placeholder="sidebar.startPlaceholder">
             <button type="button" id="member-add" class="btn btn-secondary btn-sm" data-i18n="group.add">Add</button>
           </div>
         </div>
         <div id="messages" class="messages" aria-live="polite"></div>
         <div class="composer-wrap">
           <form id="message-form" class="composer">
-            <label class="sr-only" for="message-input">Message</label>
+            <label class="sr-only" for="message-input" data-i18n="composer.message">Message</label>
             <textarea id="message-input" rows="2" maxlength="4000" placeholder="Write a message…" data-i18n-placeholder="chat.placeholder" required></textarea>
             <div class="composer-actions">
-              <button type="button" id="emoji-btn" class="btn btn-tertiary btn-icon" aria-label="Emoji" title="Emoji">☺</button>
-              <button type="button" id="attach-btn" class="btn btn-tertiary btn-icon" aria-label="Attach" title="Attach">📎</button>
+              <button type="button" id="emoji-btn" class="btn btn-tertiary btn-icon" aria-label="Emoji" title="Emoji" data-i18n-aria="composer.emoji" data-i18n-title="composer.emoji">☺</button>
+              <button type="button" id="attach-btn" class="btn btn-tertiary btn-icon" aria-label="Attach" title="Attach" data-i18n-aria="composer.attach" data-i18n-title="composer.attach">📎</button>
               <input id="attach-input" type="file" hidden>
-              <button type="button" id="voice-btn" class="btn btn-tertiary btn-icon" aria-label="Voice call" title="Voice call">🎙</button>
-              <button type="button" id="camera-btn" class="btn btn-tertiary btn-icon" aria-label="Video call" title="Video call">🎥</button>
-              <button type="button" id="screen-btn" class="btn btn-tertiary btn-icon" aria-label="Share screen" title="Share screen">🖥</button>
+              <button type="button" id="voice-btn" class="btn btn-tertiary btn-icon" aria-label="Voice call" title="Voice call" data-i18n-aria="composer.voice" data-i18n-title="composer.voice">🎙</button>
+              <button type="button" id="camera-btn" class="btn btn-tertiary btn-icon" aria-label="Video call" title="Video call" data-i18n-aria="composer.camera" data-i18n-title="composer.camera">🎥</button>
+              <button type="button" id="screen-btn" class="btn btn-tertiary btn-icon" aria-label="Share screen" title="Share screen" data-i18n-aria="composer.screen" data-i18n-title="composer.screen">🖥</button>
               <button class="btn btn-primary" type="submit" data-i18n="chat.send">Send</button>
             </div>
           </form>

@@ -1,131 +1,143 @@
 ﻿{
-    "meta":  {
-                 "title":  "VEIL — private by design",
-                 "description":  "End-to-end encrypted chat. Your keys stay with you."
-             },
-    "brand":  {
-                  "name":  "VEIL",
-                  "note":  "End-to-end encrypted. Email, not phone."
-              },
-    "nav":  {
-                "skip":  "Skip to content",
-                "signOut":  "Sign out",
-                "language":  "العربية",
-                "install":  "Install app"
-            },
-    "landing":  {
-                    "eyebrow":  "Private conversations for people you know",
-                    "titleLine1":  "Say more.",
-                    "titleLine2":  "Keep it yours.",
-                    "lead":  "VEIL is a small chat app with accounts by email. Messages are encrypted on your device before they reach the server — the server stores only ciphertext.",
-                    "feature1Title":  "Email accounts",
-                    "feature1Body":  "Sign in with an email and a password, or a passwordless magic link. No phone number required.",
-                    "feature2Title":  "End-to-end encryption",
-                    "feature2Body":  "Your vault passphrase never leaves this device. The server cannot read your messages.",
-                    "feature3Title":  "Quiet by default",
-                    "feature3Body":  "No ads, no tracking, no public profiles. Just the people you choose."
-                },
-    "auth":  {
-                 "signInTab":  "Sign in",
-                 "createTab":  "Create account",
-                 "email":  "Email",
-                 "password":  "Account password",
-                 "vault":  "Vault passphrase",
-                 "displayName":  "Display name",
-                 "signIn":  "Sign in",
-                 "create":  "Create account",
-                 "magicLink":  "Email me a sign-in link",
-                 "magicHint":  "Passwordless sign-in via a magic link.",
-                 "passwordHint":  "At least 12 characters. This logs you in but never unlocks your encryption key.",
-                 "vaultHint":  "A separate phrase that locks your encryption key. It is never sent to the server. You cannot recover it — keep it safe.",
-                 "note":  "Passwordless magic links are available once an email provider is configured."
-             },
-    "unlock":  {
-                   "eyebrow":  "Unlock this device",
-                   "title":  "Enter your vault passphrase",
-                   "body":  "Your encryption key is wrapped with a passphrase that never leaves this device.",
-                   "vault":  "Vault passphrase",
-                   "action":  "Unlock"
-               },
-    "sidebar":  {
-                    "account":  "Your account",
-                    "e2ee":  "E2EE",
-                    "startLabel":  "Start a chat by email",
-                    "startPlaceholder":  "friend@example.com",
-                    "start":  "Start",
-                    "conversations":  "Conversations",
-                    "groups":  "Groups",
-                    "newGroup":  "New group",
-                    "groupNamePlaceholder":  "Group name"
-                },
-    "chat":  {
-                 "select":  "Select a conversation",
-                 "subtitle":  "Only you and the other person can read these messages.",
-                 "groupSubtitle":  "An end-to-end encrypted group.",
-                 "placeholder":  "Write a message…",
-                 "send":  "Send",
-                 "encrypted":  "End-to-end encrypted"
-             },
-    "composer":  {
-                     "emoji":  "Emoji",
-                     "attach":  "Attach file",
-                     "voice":  "Voice call",
-                     "camera":  "Video call",
-                     "screen":  "Share screen"
-                 },
-    "media":  {
-                  "title":  "Call",
-                  "mute":  "Mute",
-                  "unmute":  "Unmute",
-                  "cameraOff":  "Camera off",
-                  "cameraOn":  "Camera on",
-                  "stop":  "End call",
-                  "connecting":  "Connecting…",
-                  "noSupport":  "This browser does not support that feature."
-              },
-    "status":  {
-                   "creating":  "Creating your keys and account…",
-                   "signingIn":  "Signing in…",
-                   "unlocking":  "Unlocking…",
-                   "sendingMagic":  "Sending your link…",
-                   "magicSent":  "Check your inbox for the sign-in link.",
-                   "finding":  "Finding that account…",
-                   "missingKeys":  "This conversation is missing its encryption keys.",
-                   "decryptFailed":  "[unreadable message]",
-                   "clearing":  "",
-                   "offline":  "You are offline. Messages will be queued.",
-                   "online":  "Back online. Syncing…",
-                   "fingerprintChanged":  "Warning: this contact\u0027s key changed. Verify before sharing sensitive data."
-               },
-    "footer":  {
-                   "brand":  "VEIL",
-                   "note":  "Ciphertext only. Your keys stay with you."
-               },
-    "emoji":  {
-                  "title":  "Emojis",
-                  "search":  "Search emoji"
-              },
-    "group":  {
-                  "created":  "Group created.",
-                  "addMember":  "Add member by email",
-                  "add":  "Add",
-                  "empty":  "No members yet"
-              },
-    "recovery":  {
-                     "title":  "Recovery",
-                     "body":  "Save a recovery key so you can unlock your vault on a new device.",
-                     "export":  "Export recovery key",
-                     "copy":  "Copy",
-                     "import":  "Import recovery key",
-                     "unlockHint":  "Lost your vault passphrase? Restore with a recovery key backup.",
-                     "enterCode":  "Enter your recovery key",
-                     "newVault":  "Enter a new vault passphrase (min 12 chars)",
-                     "invalid":  "Invalid recovery file.",
-                     "restored":  "Vault restored. You\u0027re unlocked.",
-                     "exported":  "Recovery key exported. Save it safely.",
-                     "copied":  "Recovery key copied.",
-                     "copyFailed":  "Could not copy.",
-                     "none":  "No recovery key to copy.",
-                     "unlockFirst":  "Unlock first."
-                 }
+  "meta": {
+    "title": "VEIL — private by design",
+    "description": "End-to-end encrypted chat. Your keys stay with you."
+  },
+  "brand": {
+    "name": "VEIL",
+    "note": "End-to-end encrypted. Email, not phone."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "signOut": "Sign out",
+    "language": "العربية",
+    "install": "Install app"
+  },
+  "landing": {
+    "eyebrow": "Private conversations for people you know",
+    "titleLine1": "Say more.",
+    "titleLine2": "Keep it yours.",
+    "lead": "VEIL is a small chat app with accounts by email. Messages are encrypted on your device before they reach the server — the server stores only ciphertext.",
+    "feature1Title": "Email accounts",
+    "feature1Body": "Sign in with an email and a password, or a one-time sign-in link sent to your inbox. No phone number required.",
+    "feature2Title": "End-to-end encryption",
+    "feature2Body": "Your vault passphrase never leaves this device. The server cannot read your messages.",
+    "feature3Title": "Quiet by default",
+    "feature3Body": "No ads, no tracking, no public profiles. Just the people you choose."
+  },
+  "auth": {
+    "signInTab": "Sign in",
+    "createTab": "Create account",
+    "email": "Email",
+    "emailRequired": "Enter your email address first.",
+    "password": "Account password",
+    "vault": "Vault passphrase",
+    "displayName": "Display name",
+    "signIn": "Sign in",
+    "create": "Create account",
+    "magicLink": "Email me a sign-in link",
+    "magicHint": "Sign in without a password using a one-time link sent to your email.",
+    "passwordHint": "At least 12 characters. This logs you in but never unlocks your encryption key.",
+    "vaultHint": "A separate phrase that locks your encryption key. It is never sent to the server. Save it or export a recovery key — without either, your messages cannot be restored.",
+    "vaultTooShort": "Your vault passphrase must be at least 12 characters.",
+    "samePassword": "The account password and vault passphrase must be different.",
+    "wrongVault": "Incorrect vault passphrase. Try again or restore with your recovery key.",
+    "note": "Sign-in links are available once an email provider is configured."
+  },
+  "unlock": {
+    "eyebrow": "Unlock this device",
+    "title": "Enter your vault passphrase",
+    "body": "Your encryption key is wrapped with a passphrase that never leaves this device.",
+    "vault": "Vault passphrase",
+    "action": "Unlock"
+  },
+  "sidebar": {
+    "account": "Your account",
+    "e2ee": "E2EE",
+    "startLabel": "Start a chat by email",
+    "startPlaceholder": "friend@example.com",
+    "start": "Start",
+    "conversations": "Conversations",
+    "groups": "Groups",
+    "newGroup": "New group",
+    "createGroup": "Create group",
+    "groupNamePlaceholder": "Group name"
+  },
+  "chat": {
+    "select": "Select a conversation",
+    "subtitle": "Only you and the other person can read these messages.",
+    "groupSubtitle": "An end-to-end encrypted group.",
+    "placeholder": "Write a message…",
+    "send": "Send",
+    "encrypted": "End-to-end encrypted"
+  },
+  "composer": {
+    "emoji": "Emoji",
+    "attach": "Attach file",
+    "voice": "Voice call",
+    "camera": "Video call",
+    "screen": "Share screen",
+    "message": "Message"
+  },
+  "media": {
+    "title": "Call",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "cameraOff": "Camera off",
+    "cameraOn": "Camera on",
+    "stop": "End call",
+    "connecting": "Connecting…",
+    "noSupport": "This browser does not support that feature.",
+    "directOnly": "Calls are available in direct conversations."
+  },
+  "status": {
+    "creating": "Creating your keys and account…",
+    "signingIn": "Signing in…",
+    "unlocking": "Unlocking…",
+    "sendingMagic": "Sending your link…",
+    "magicSent": "Check your inbox for the sign-in link.",
+    "finding": "Finding that account…",
+    "missingKeys": "This conversation is missing its encryption keys.",
+    "decryptFailed": "[unreadable message]",
+    "clearing": "",
+    "offline": "You are offline. Messages will be queued.",
+    "online": "Back online. Syncing…",
+    "fingerprintChanged": "Warning: this contact's key changed. Verify before sharing sensitive data.",
+    "storageUnconfigured": "File storage is not configured.",
+    "uploadFailed": "Upload failed ({status}).",
+    "downloadFailed": "Download failed ({status}).",
+    "requestFailed": "Request failed ({status})."
+  },
+  "footer": {
+    "brand": "VEIL",
+    "note": "Ciphertext only. Your keys stay with you."
+  },
+  "emoji": {
+    "title": "Emojis",
+    "search": "Search emoji"
+  },
+  "group": {
+    "created": "Group created.",
+    "addMember": "Add member by email",
+    "add": "Add",
+    "empty": "No members yet"
+  },
+  "recovery": {
+    "title": "Recovery",
+    "body": "Save a recovery key so you can unlock your vault on a new device.",
+    "export": "Export recovery key",
+    "copy": "Copy",
+    "import": "Import recovery key",
+    "unlockHint": "Lost your vault passphrase? Restore with a recovery key backup.",
+    "enterCode": "Enter your recovery key",
+    "newVault": "Enter a new vault passphrase (min 12 chars)",
+    "invalid": "Invalid recovery file.",
+    "wrongCode": "Incorrect recovery key. Check the code and try again.",
+    "restored": "Vault restored. You're unlocked.",
+    "exported": "Recovery key exported. Save it safely.",
+    "copied": "Recovery key copied.",
+    "copyFailed": "Could not copy.",
+    "none": "No recovery key to copy.",
+    "unlockFirst": "Unlock first."
+  }
 }

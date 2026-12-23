@@ -32,6 +32,7 @@ const state = {
   deferredInstall: null,
   recoveryCode: null,
 };
+const statusKeys = new Map();
 
 const $ = (id) => document.getElementById(id);
 
@@ -64,14 +65,33 @@ async function api(path, options = {}) {
   const text = await response.text();
   let data;
   try { data = JSON.parse(text); } catch (_) { data = { message: text }; }
-  if (!response.ok) throw new Error(data.message || `Request failed (${response.status})`);
+  if (!response.ok) {
+    throw new Error(data.message || t("status.requestFailed", { status: response.status }));
+  }
   return data;
+}
+
+function flatDict(obj, prefix = "", out = {}) {
+  for (const [key, value] of Object.entries(obj || {})) {
+    const full = prefix ? `${prefix}.${key}` : key;
+    if (value && typeof value === "object") flatDict(value, full, out);
+    else if (typeof value === "string") out[full] = value;
+  }
+  return out;
+}
+
+function dictKeyFor(message) {
+  if (!message) return null;
+  const flat = flatDict(state.dict);
+  for (const [key, value] of Object.entries(flat)) if (value === message) return key;
+  return null;
 }
 
 function setStatus(id, message, kind = "info") {
   const el = $(id);
   if (!el) return;
   el.textContent = message || "";
+  statusKeys.set(id, dictKeyFor(message));
   el.classList.toggle("is-error", kind === "error");
   el.classList.toggle("is-info", kind !== "error");
 }
@@ -96,6 +116,11 @@ async function setLanguage(lang) {
   document.documentElement.lang = state.lang;
   document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
   applyI18n();
+  for (const [id, key] of statusKeys) {
+    if (!key) continue;
+    const el = $(id);
+    if (el && !el.closest("[hidden]")) el.textContent = t(key);
+  }
   try { localStorage.setItem("veil.lang", state.lang); } catch (_) { /* ignore */ }
   const toggle = $("language-toggle");
   if (toggle) {
@@ -113,7 +138,15 @@ function applyI18n() {
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
     el.placeholder = t(el.getAttribute("data-i18n-placeholder"));
   });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+    el.setAttribute("title", t(el.getAttribute("data-i18n-title")));
+  });
   document.title = t("meta.title");
+  const description = document.querySelector('meta[name="description"]');
+  if (description) description.content = t("meta.description");
 }
 
 function formatTime(seconds) {
@@ -145,7 +178,7 @@ async function wrapPrivateKey(privateKey, passphrase) {
   return JSON.stringify({ s: b64url(salt), i: b64url(iv), d: b64url(ciphertext), v: 2 });
 }
 
-async function unwrapPrivateKey(bundle, passphrase) {
+async function unwrapPrivateKey(bundle, passphrase, errorKey = "auth.wrongVault") {
   let parts;
   try { parts = JSON.parse(bundle); } catch (_) { throw new Error(t("status.missingKeys")); }
   if (!parts || !parts.s || !parts.i || !parts.d || parts.v !== 2) {
@@ -352,12 +385,13 @@ async function importRecoveryBackup(file) {
   }
   const code = prompt(t("recovery.enterCode"));
   if (!code) return;
-  const privateKey = await unwrapPrivateKey(backup.wrapped_private_key, code.trim());
+  const privateKey = await unwrapPrivateKey(backup.wrapped_private_key, code.trim(), "recovery.wrongCode");
   const newPass = prompt(t("recovery.newVault"));
-  if (!newPass || newPass.length < 12) throw new Error(t("auth.passwordHint"));
+  if (!newPass || newPass.length < 12) throw new Error(t("auth.vaultTooShort"));
   const wrapped = await wrapPrivateKey(privateKey, newPass);
   await api("/api/auth/wrapped-key", { method: "POST", body: { wrapped_private_key: wrapped } });
   state.privateKey = privateKey;
+  if (state.me) state.me.wrapped_private_key = wrapped;
   setStatus("unlock-status", t("recovery.restored"));
   showApp();
   await loadConversations();
@@ -374,7 +408,7 @@ async function register(event) {
   try {
     const password = $("register-password").value;
     const vault = $("register-vault").value;
-    if (password === vault) throw new Error(t("auth.vaultHint"));
+    if (password === vault) throw new Error(t("auth.samePassword"));
     const identity = await generateIdentity();
     const wrapped = await wrapPrivateKey(identity.privateKey, vault);
     state.me = await api("/api/auth/register", {
@@ -416,7 +450,7 @@ async function login(event) {
 
 async function requestMagicLink() {
   const email = $("login-email").value.trim();
-  if (!email) { setStatus("auth-status", t("auth.email"), "error"); return; }
+  if (!email) { setStatus("auth-status", t("auth.emailRequired"), "error"); return; }
   setStatus("auth-status", t("status.sendingMagic"));
   try {
     await api("/api/auth/magic/request", { method: "POST", body: { email } });
@@ -455,6 +489,7 @@ async function signOut() {
   state.lastId.clear();
   state.fingerprints.clear();
   state.pending = [];
+  showRecoveryCode("");
   resetConversationView();
   $("my-email").textContent = "";
   $("peer-email").value = "";
@@ -816,6 +851,7 @@ async function flushPending() {
   if (!navigator.onLine || !state.privateKey) return;
   try {
     const stored = JSON.parse(localStorage.getItem("veil.pending") || "[]");
+    if (!stored.length) return;
     state.pending = stored;
     for (const item of state.pending) {
       await api(item.path, { method: "POST", body: item.body });
@@ -863,7 +899,7 @@ function buildEmojiGrid(filter = "") {
 
 async function uploadFile(file) {
   const cfg = state.config;
-  if (!cfg.supabase_url || !cfg.supabase_anon_key) throw new Error("File storage is not configured");
+  if (!cfg.supabase_url || !cfg.supabase_anon_key) throw new Error(t("status.storageUnconfigured"));
   const key = state.keys.get(messageKey());
   const aad = currentAad();
   const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -885,7 +921,7 @@ async function uploadFile(file) {
       body: cipher,
     },
   );
-  if (!response.ok) throw new Error(`Upload failed (${response.status})`);
+  if (!response.ok) throw new Error(t("status.uploadFailed", { status: response.status }));
   const envelope = JSON.stringify({
     t: "file", name: file.name, size: file.size, path, iv: b64url(iv),
   });
@@ -905,7 +941,7 @@ async function downloadFile(payload, key) {
     `${cfg.supabase_url}/storage/v1/object/veil-files/${payload.path}`,
     { headers: { apikey: cfg.supabase_anon_key, Authorization: `Bearer ${cfg.supabase_anon_key}` } },
   );
-  if (!response.ok) throw new Error(`Download failed (${response.status})`);
+  if (!response.ok) throw new Error(t("status.downloadFailed", { status: response.status }));
   const cipher = await response.arrayBuffer();
   const plain = await crypto.subtle.decrypt(
     { name: "AES-GCM", iv: fromB64url(payload.iv), additionalData: currentAad() },
@@ -923,7 +959,7 @@ async function downloadFile(payload, key) {
 
 async function startCall(kind) {
   if (!state.activeId || state.activeType !== "dm") {
-    setStatus("chat-status", "Calls are available in direct conversations.", "error");
+    setStatus("chat-status", t("media.directOnly"), "error");
     return;
   }
   if (!navigator.mediaDevices || !window.RTCPeerConnection) {
